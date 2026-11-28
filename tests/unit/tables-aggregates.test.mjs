@@ -1,0 +1,27 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import * as sdk from '../../dist/esm/index.js';import {invoice} from '../fixtures/helpers.mjs';
+const sumInvoice=()=>{const i=invoice();Object.assign(i.header,{tprdis:'2469',tdis:'69',tadis:'2400',tvam:'240',todam:'0',tbill:'2640',setm:1,tax17:'100',tvop:'1',tonw:'1.23456789',torv:'100',tocv:'1.1234'});Object.assign(i.body[0],{odam:'0',olam:'0',tsstam:'2640',vop:'1',nw:'1.23456789',ssrv:'100',sscv:'1.1234'});return i;};
+const fields={15:'tprdis',16:'tdis',17:'tadis',18:'tvam',19:'todam',20:'tbill',21:'tonw',22:'torv',23:'tocv',27:'tvop'};
+for(const [table,field] of Object.entries(fields)){
+ test(`[Table${table} p.39–49] matching aggregate is accepted`,()=>assert.doesNotThrow(()=>sdk['validateTable'+table](sumInvoice())));
+ test(`[Table${table} p.39–49] wrong aggregate fires table-specific SUM code`,()=>{const i=sumInvoice();i.header[field]='999';assert.throws(()=>sdk['validateTable'+table](i),e=>e instanceof sdk.ControlValidationError&&e.code==='TABLE_'+table+'_SUM');});
+}
+test('[Tables15–28] complete present aggregate group passes',()=>assert.doesNotThrow(()=>sdk.validateAggregateTables(sumInvoice())));
+test('[Table15] positive-total constraint',()=>{const i=sumInvoice();i.header.tprdis='0';assert.throws(()=>sdk.validateTable15(i),e=>e.code==='TABLE_15_NOT_POSITIVE');});
+test('[Table16] optional absent total is left to presence controls',()=>{const i=sumInvoice();delete i.header.tdis;assert.doesNotThrow(()=>sdk.validateTable16(i));});
+test('[Tables18/19] negative totals and missing required operands are rejected',()=>{const i=sumInvoice();i.header.tvam='-1';assert.throws(()=>sdk.validateTable18(i),e=>e.code==='TABLE_18_NEGATIVE');i.header.tvam='240';delete i.body[0].vam;assert.throws(()=>sdk.validateTable18(i),e=>e.code==='TABLE_18_OPERAND_REQUIRED');});
+test('[Table20] export total uses torv plus VAT plus other charges',()=>{const i=sumInvoice();i.header.inp=7;i.header.torv='100';i.header.tvam='0';i.header.todam='3';i.header.tbill='103';assert.doesNotThrow(()=>sdk.validateTable20(i));});
+test('[Table20] mixed cap+insp cannot exceed total',()=>{const i=sumInvoice();Object.assign(i.header,{setm:3,cap:'2640',insp:'1'});assert.throws(()=>sdk.validateTable20(i),e=>e.code==='TABLE_20_MIXED_SETTLEMENT');});
+test('[Tables21/23] weight eight decimals and currency four decimals remain distinct',()=>{const i=sumInvoice();i.body.push({...i.body[0],nw:'0.00000001',sscv:'0.0001'});i.header.tonw='1.23456790';i.header.tocv='1.1235';assert.doesNotThrow(()=>sdk.validateTable21(i));assert.doesNotThrow(()=>sdk.validateTable23(i));});
+test('[Table24] enum and type2/type3 cash restriction',()=>{for(const setm of [0,4]){const i=sumInvoice();i.header.setm=setm;assert.throws(()=>sdk.validateTable24(i),e=>e.code==='TABLE_24_VALUE');}for(const inty of [2,3]){const i=sumInvoice();Object.assign(i.header,{inty,setm:2});assert.throws(()=>sdk.validateTable24(i),e=>e.code==='TABLE_24_TYPE_REQUIRES_CASH');}});
+test('[Table24] mixed settlement requires both amounts',()=>{const i=sumInvoice();i.header.setm=3;assert.throws(()=>sdk.validateTable24(i),e=>e.code==='TABLE_24_MIXED_AMOUNTS_REQUIRED');});
+const mixed=()=>{const i=sumInvoice();Object.assign(i.header,{setm:3,cap:'1000',insp:'1400'});return i;};
+for(const [table,field] of [[25,'cap'],[26,'insp']]){
+ test(`[Table${table}] net-of-tax mixed formula`,()=>assert.doesNotThrow(()=>sdk['validateTable'+table](mixed())));
+ test(`[Table${table}] incorrect net-of-tax amount`,()=>{const i=mixed();i.header[field]='1';assert.throws(()=>sdk['validateTable'+table](i),e=>e.code==='TABLE_'+table+'_FORMULA');});
+ test(`[Table${table}] positive and below-total bounds`,()=>{const i=mixed();i.header[field]='0';assert.throws(()=>sdk['validateTable'+table](i),e=>e.code==='TABLE_'+table+'_NOT_POSITIVE');i.header[field]='2640';assert.throws(()=>sdk['validateTable'+table](i),e=>e.code==='TABLE_'+table+'_NOT_BELOW_TOTAL');});
+ test(`[Table${table}] required mixed amount`,()=>{const i=mixed();delete i.header[field];assert.throws(()=>sdk['validateTable'+table](i),e=>e.code==='TABLE_'+table+'_REQUIRED');});
+}
+test('[Table28] withholding range',()=>{const i=sumInvoice();i.header.tax17='241';assert.throws(()=>sdk.validateTable28(i),e=>e.code==='TABLE_28_EXCEEDS_VAT');i.header.tax17='-1';assert.throws(()=>sdk.validateTable28(i),e=>e.code==='TABLE_28_NEGATIVE');i.header.tax17='0';assert.doesNotThrow(()=>sdk.validateTable28(i));});
+for(const table of [19,20,21,22,23,24,25,26,27,28])test(`[Table${table}] truly absent optional/out-of-pattern operands are not coerced into values`,()=>{const i=invoice();assert.doesNotThrow(()=>sdk['validateTable'+table](i));});
+test('[Tables19/20/28] missing or wrongly typed header operands are explicit failures',()=>{const i=sumInvoice();i.header.tax17='1';delete i.header.tvam;assert.throws(()=>sdk.validateTable28(i),e=>e.code==='TABLE_28_OPERAND_REQUIRED');i.header.tbill=[];assert.throws(()=>sdk.validateTable20(i),e=>e.code==='TABLE_20_OPERAND_REQUIRED');i.header.tprdis=[];assert.throws(()=>sdk.validateTable15(i),e=>e.code==='TABLE_15_TYPE');});
+test('[Tables15/19] invalid line operand types and absent optional other charges',()=>{const i=sumInvoice();i.body[0].prdis=[];assert.throws(()=>sdk.validateTable15(i),e=>e.code==='TABLE_15_OPERAND_TYPE');delete i.body[0].odam;delete i.body[0].olam;assert.doesNotThrow(()=>sdk.validateTable19(i));});

@@ -1,0 +1,89 @@
+{
+  "name": "moadian-sdk",
+  "version": "0.4.1",
+  "description": "Evidence-traceable server-side SDK for the Iranian Taxpayers System",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    "./v1": {
+      "import": {
+        "types": "./dist/esm/v1/index.d.ts",
+        "default": "./dist/esm/v1/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/v1/index.d.ts",
+        "default": "./dist/cjs/v1/index.js"
+      }
+    },
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    }
+  },
+  "files": [
+    "docs/v1.md",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs/api-reference.md",
+    "docs/getting-started.md",
+    "docs/error-handling.md",
+    "docs/CONTRACT.md",
+    "docs/RESIDUAL-UNKNOWNS.md",
+    "docs/GAP-VERIFICATION.md",
+    "docs/STATUS.md",
+    "docs/EVIDENCE-INDEX.md",
+    "docs/SOURCE-TRACEABILITY.md",
+    "docs/VERIFICATION.md",
+    "docs/STATE-MACHINES.md",
+    "docs/ARCHITECTURE.md",
+    "docs/CALCULATIONS.md",
+    "docs/ERRORS.md",
+    "docs/qa-defect-report.md",
+    "docs/DECISIONS.md",
+    "docs/CONTRADICTIONS.md",
+    "docs/INDEPENDENT-AUDIT-0.4.1.md",
+    "docs/CONTRACT-COMPLIANCE-MATRIX.md",
+    "docs/SECURITY-AUDIT.md",
+    "docs/MUTATION-TEST-REPORT.md",
+    "docs/REMAINING-BLOCKERS.md",
+    "docs/SANDBOX-TEST-REPORT.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "keywords": [
+    "moadian",
+    "iran",
+    "tax",
+    "invoice",
+    "typescript",
+    "jws",
+    "jwe"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node tooling/build.cjs",
+    "test": "node --test tests/unit/*.test.mjs tests/contract/*.test.mjs tests/integration/*.test.mjs",
+    "test:coverage": "node --experimental-test-coverage --test-coverage-include='dist/esm/**' --test-coverage-lines=100 --test-coverage-branches=99 --test-coverage-functions=100 --test tests/unit/*.test.mjs tests/contract/*.test.mjs tests/integration/*.test.mjs",
+    "lint": "node node_modules/eslint/bin/eslint.js dist/esm --config eslint.config.mjs",
+    "format": "node tooling/format.cjs",
+    "verify": "npm run build && npm test && npm run lint && npm run format -- --check && npm pack --dry-run",
+    "prepublishOnly": "npm run verify && npm run test:coverage"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "eslint": "9.39.4",
+    "@types/node": "25.9.5"
+  }
+}

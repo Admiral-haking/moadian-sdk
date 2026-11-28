@@ -1,0 +1,54 @@
+{
+  "status": "complete-for-local-scope",
+  "version": "0.4.1",
+  "tests": 669,
+  "coverage": {
+    "lines": 100,
+    "branches": 99.95,
+    "functions": 100
+  },
+  "tables": "86/86 (Tables 3–88)",
+  "patterns": "4/4",
+  "unitRows": "102/102",
+  "completedImplementationPhases": [1, 2, 3, 4, 5, 6, 7, 8],
+  "pendingPhases": [],
+  "runtimeContractGapSites": [
+    "UG-01:src/controls/tables/context.ts:external(Table3,1)",
+    "UG-02:src/client.ts:MoadianClient.payment",
+    "UG-11:src/controls/tables/context.ts:ExternalEvidenceRequiredError",
+    "UG-11:src/controls/tables/body.ts:ProductBankUnavailableError",
+    "UG-11:src/controls/tables/transport.ts:productBankGap",
+    "UG-11:src/protection/server-keys.ts:ServerKeyUnavailableError",
+    "UG-11:src/protection/certificate-policy.ts:policyGap",
+    "UG-12:src/controls/invoice.ts:validateLocalInvoice(header.sg)"
+  ],
+  "resolvedGaps": [
+    "UG-03",
+    "UG-04",
+    "UG-05",
+    "UG-06",
+    "UG-07",
+    "UG-08",
+    "UG-09",
+    "UG-10",
+    "UG-13"
+  ],
+  "artifacts": {
+    "npm": "moadian-sdk-0.4.1.tgz",
+    "npmFileCount": 271,
+    "source": "moadian-sdk-0.4.1-source.zip",
+    "sourceEntryCount": 162
+  },
+  "historicalP4Checkpoint": {
+    "tests": 380,
+    "coverage": { "lines": 99.94, "branches": 96.35 },
+    "completedPhases": [1, 2, 3, 4],
+    "note": "Retained as provenance; superseded by the current fields above."
+  },
+  "remainingResiduals": ["UG-01", "UG-02", "UG-11", "UG-12"],
+  "evidence": [
+    "RC_IITP.IS_V7.9 Tables 3–88 pp.24–94",
+    "RC_TICS.IS_v1.6 §§4–11 pp.6–47",
+    "RC_TXPS.EC_V02 §2.1 p.4"
+  ]
+}

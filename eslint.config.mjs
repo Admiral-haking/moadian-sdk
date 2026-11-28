@@ -1,0 +1,1 @@
+export default [{files: ['**/*.js'], languageOptions: {ecmaVersion: 2022, sourceType: 'module'}, rules: {'no-debugger': 'error', 'no-eval': 'error', 'no-console': 'error', 'valid-typeof': 'error', 'no-constant-condition': 'error'}}];
