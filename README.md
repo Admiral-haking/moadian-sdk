@@ -23,11 +23,11 @@ boundaries (UG-01, UG-02, UG-11 and UG-12); unresolved scope is documented in
 [docs/RESIDUAL-UNKNOWNS.md](docs/RESIDUAL-UNKNOWNS.md).
 
 ```sh
-npm install ./moadian-sdk-0.4.1.tgz
+npm install ./teamcorestudio-moadian-sdk-0.4.1.tgz
 ```
 
 ```ts
-import { MoadianClient } from 'moadian-sdk';
+import { MoadianClient } from '@teamcorestudio/moadian-sdk';
 
 const client = new MoadianClient({ clientId, privateKey, certificate });
 const info = await client.serverInformation();

@@ -16,7 +16,7 @@ test('[C-10] residual guards refer to recorded residual identifiers',()=>{
 });
 test('[C-9] CommonJS and ESM exports agree',()=>{const require=createRequire(import.meta.url);const cjs=require('../../dist/cjs/index.js');assert.deepEqual(Object.keys(cjs).sort(),Object.keys(sdk).sort());assert.equal(cjs.beforeDiscount('3','2'),'6');});
 test('[C-10] package allowlist excludes evidence/credentials/vendor tooling',()=>{
- const p=JSON.parse(readFileSync('package.json'));assert.equal(p.name,'moadian-sdk');assert.equal(p.dependencies,undefined);
+ const p=JSON.parse(readFileSync('package.json'));assert.equal(p.name,'@teamcorestudio/moadian-sdk');assert.equal(p.dependencies,undefined);
  for(const path of p.files)assert.doesNotMatch(path,/extracted|sources|upload|vendor|fixtures/);
  assert.equal(readdirSync('tests/fixtures').some(n=>/\.(pem|key|cer)$/.test(n)),false);
 });

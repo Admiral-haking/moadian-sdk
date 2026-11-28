@@ -17,8 +17,8 @@ production invoice or payment write was sent.
 | `npm run test:coverage` | 0 | **100.00% lines, 99.95% branches, 100.00% functions.** The configured branch threshold is 99%; no coverage ignore was added. |
 | `npm audit --omit=dev` | 0 | No runtime dependencies and no runtime vulnerabilities. |
 | `npm audit` | 0 | **0 vulnerabilities** across runtime and development dependencies. |
-| `npm pack --dry-run` | 0 | `moadian-sdk-0.4.1.tgz`; **271 files**; no PDF, extracted text, analysis, tests, vendor archive or credential material. |
-| `npm pack` | 0 | Produced `moadian-sdk-0.4.1.tgz`; archive scan found zero forbidden entries. |
+| `npm pack --dry-run` | 0 | `teamcorestudio-moadian-sdk-0.4.1.tgz`; **271 files**; no PDF, extracted text, analysis, tests, vendor archive or credential material. |
+| `npm pack` | 0 | Produced `teamcorestudio-moadian-sdk-0.4.1.tgz`; archive scan found zero forbidden entries. |
 | `node tooling/mutation-smoke.cjs` | 0 | Table 50, Table 82 and JWS `typ` mutants all **KILLED**. |
 | npm install from tarball + ESM/CJS import smoke | 0 | Installed and imported successfully in a temporary directory. |
 | source ZIP install/build/test smoke | 0 | From a clean extraction, registry development tools installed, build succeeded and all **669 tests** passed. |
@@ -78,7 +78,7 @@ number 3–88: **86/86**. Special patterns are **4/4** and measurement units are
 
 ## Artifact inspection
 
-The npm tarball contains **271 files** and has zero matches for PDFs, extracted text,
+The npm tarball `teamcorestudio-moadian-sdk-0.4.1.tgz` contains **271 files** and has zero matches for PDFs, extracted text,
 analysis directories, tests, vendor archives, private-key/certificate
 extensions or credential paths. The source-only archive is
 `moadian-sdk-0.4.1-source.zip`, contains 162 entries including source, tests,
@@ -94,9 +94,9 @@ is excluded so that recording the digest does not change the artifact being
 measured:
 
 - npm tarball payload, excluding `package/docs/VERIFICATION.md`
-  `62bfd62fd641c30bbb870923db180c1dd50684a09f01e0bcfeb3d75834529c19`
+  `80b3775537db7d82a0a2a142d84c4b64e26f0b2620e29b7bccb11c29371b771d`
 - source archive payload, excluding `docs/VERIFICATION.md`
-  `313f265c3f8d2b9316ec6f9e7049e90cc7bd424be37afb9cef109c5bf9766d9d`
+  `1b0684a853f0f3daa973ca17462921905ed6949a7eb295e6f79e7266f6d8f9d8`
 
 For raw archive SHA-256 values, run `sha256sum` on the two files after
 building them; the measured final values are intentionally kept outside this

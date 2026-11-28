@@ -1,5 +1,5 @@
 {
-  "name": "moadian-sdk",
+  "name": "@teamcorestudio/moadian-sdk",
   "version": "0.4.1",
   "description": "Evidence-traceable server-side SDK for the Iranian Taxpayers System",
   "type": "module",
@@ -82,8 +82,11 @@
     "prepublishOnly": "npm run verify && npm run test:coverage"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
+    "@types/node": "25.9.5",
     "eslint": "9.39.4",
-    "@types/node": "25.9.5"
+    "typescript": "5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
